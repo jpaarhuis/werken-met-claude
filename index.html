@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leerlijn Werken met Claude</title>
+<meta name="claude:search" content="Leerpagina van de leerlijn Werken met Claude: twaalf korte modules om met Claude stukken te maken zoals offertes, decks en documenten. Per module kijk je een korte video, oefen je met een coach in je eigen Claude, beantwoord je toetsvragen en plak je je bewijs. Module 1 gaat over de inrichting met een werkmap en AGENTS.md, module 2 over bronnen laten ophalen uit mail, Teams en bestanden. De pagina ziet eruit als een bouwtekening, licht of als blauwdruk. Ook bekend als training, cursus of e-learning.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: links de leerlijn als bladindex, rechts de gekozen module in vier stappen. Zelfde tekentafel als de samenvatting. */
+:root {
+  --paper: #eef2f7;
+  --sheet: #f8fafc;
+  --ink: #142238;
+  --ink-2: #4a5d78;
+  --line: #2c4a80;
+  --grid: rgba(44, 74, 128, 0.07);
+  --human: #c94a12;
+  --human-soft: rgba(201, 74, 18, 0.11);
+  --claude-soft: rgba(44, 74, 128, 0.08);
+  --frame: rgba(44, 74, 128, 0.35);
+  --ok: #1f7a4d;
+  --ok-soft: rgba(31, 122, 77, 0.12);
+  --font-display: "Chakra Petch", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --font-data: "B612 Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 6px;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b2440; --sheet: #0e2c4c; --ink: #eaf2fa; --ink-2: #a2b9d2; --line: #bcd4ee;
+    --grid: rgba(188, 212, 238, 0.07); --human: #ff8f52; --human-soft: rgba(255, 143, 82, 0.16);
+    --claude-soft: rgba(188, 212, 238, 0.08); --frame: rgba(188, 212, 238, 0.32);
+    --ok: #5fd39a; --ok-soft: rgba(95, 211, 154, 0.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b2440; --sheet: #0e2c4c; --ink: #eaf2fa; --ink-2: #a2b9d2; --line: #bcd4ee;
+  --grid: rgba(188, 212, 238, 0.07); --human: #ff8f52; --human-soft: rgba(255, 143, 82, 0.16);
+  --claude-soft: rgba(188, 212, 238, 0.08); --frame: rgba(188, 212, 238, 0.32);
+  --ok: #5fd39a; --ok-soft: rgba(95, 211, 154, 0.14);
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+a { color: var(--line); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--human); outline-offset: 2px; }
+.app { max-width: 1160px; margin: 0 auto; display: grid; gap: 16px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
+.top h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.6vw, 36px); margin: 0; line-height: 1.1; }
+.top p { margin: 4px 0 0; color: var(--ink-2); max-width: 64ch; }
+.toplink { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid var(--frame); padding: 8px 12px; border-radius: var(--radius); background: var(--sheet); color: var(--ink); }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.index { background: var(--sheet); border: 1px solid var(--frame); padding: 14px; display: grid; gap: 12px; position: sticky; top: calc(12px + env(safe-area-inset-top, 0px)); }
+.index h2 { margin: 0; font-family: var(--font-data); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); font-weight: 400; }
+.blk { display: grid; gap: 4px; }
+.mod { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 7px 8px; border-radius: 4px; border: 1px solid transparent; background: none; text-align: left; font-size: 14px; width: 100%; }
+button.mod { cursor: pointer; }
+button.mod:hover { border-color: var(--frame); }
+.mod .n { font-family: var(--font-data); font-size: 12px; color: var(--ink-2); }
+.mod .st { font-family: var(--font-data); font-size: 10.5px; color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase; }
+.mod.active { border-color: var(--line); background: var(--claude-soft); font-weight: 600; }
+.mod.soon { color: var(--ink-2); }
+.mod.done .st { color: var(--ok); }
+.progress { font-size: 13px; color: var(--ink-2); border-top: 1px dashed var(--frame); padding-top: 10px; }
+.sheet { position: relative; background: var(--sheet); border: 1px solid var(--frame); padding: 26px clamp(16px, 3vw, 34px) 22px;
+  box-shadow: 0 0 0 5px var(--sheet), 0 0 0 6px var(--frame); margin: 6px; display: grid; gap: 20px; min-width: 0; }
+.eyebrow { font-family: var(--font-data); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
+.sheet h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; margin: 0; text-wrap: balance; }
+.lede { margin: 8px 0 0; color: var(--ink-2); max-width: 62ch; font-size: 16px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.step { border: 1px solid var(--frame); background: var(--sheet); border-radius: var(--radius); padding: 8px 12px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
+.step .n { font-family: var(--font-data); font-size: 11px; }
+.step[aria-selected="true"] { border-color: var(--line); color: var(--ink); box-shadow: inset 0 -2px 0 var(--line); }
+.step.done::after { content: "✓"; color: var(--ok); font-weight: 700; }
+.panel { display: grid; gap: 16px; min-width: 0; }
+.panel h3 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+video { width: 100%; height: auto; max-width: 100%; aspect-ratio: 16 / 9; background: #0b2440; border: 1px solid var(--frame); border-radius: 4px; display: block; }
+.points { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.points li { border-top: 2px solid var(--line); padding-top: 8px; min-width: 0; }
+.points b { display: block; font-weight: 600; }
+.points span { color: var(--ink-2); font-size: 14px; }
+.box { border: 1px solid var(--frame); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.box.human { border-color: var(--human); background: var(--human-soft); }
+.box ol, .box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.copyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+code.cmd { font-family: var(--font-data); font-size: 14px; background: var(--claude-soft); border: 1px solid var(--frame); padding: 4px 10px; border-radius: 4px; word-break: break-all; }
+.btn { border: 1px solid var(--frame); background: var(--sheet); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.btn:hover:not(:disabled) { border-color: var(--line); }
+.btn.primary { border-color: var(--line); background: var(--claude-soft); font-weight: 600; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.q { border: 1px solid var(--frame); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; }
+.q .qn { font-family: var(--font-data); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.q .qt { font-weight: 600; }
+.quote { margin: 0; border-left: 3px solid var(--frame); padding: 6px 12px; font-style: italic; color: var(--ink-2); }
+.opt { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--frame); border-radius: 4px; cursor: pointer; }
+.opt input { margin-top: 4px; accent-color: var(--line); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--human); background: var(--human-soft); }
+.feedback { font-size: 14px; border-left: 3px solid var(--frame); padding-left: 10px; }
+.feedback.ok { border-color: var(--ok); }
+.feedback.no { border-color: var(--human); }
+textarea, input[type="text"] { width: 100%; border: 1px solid var(--frame); border-radius: 4px; background: var(--sheet); padding: 10px 12px; }
+textarea { min-height: 96px; resize: vertical; }
+.note { font-size: 13px; color: var(--ink-2); }
+.status { font-family: var(--font-data); font-size: 12px; color: var(--ink-2); }
+.stamp { justify-self: end; display: flex; flex-wrap: wrap; border: 1px solid var(--frame); font-family: var(--font-data); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.stamp span { padding: 5px 10px; border-left: 1px solid var(--frame); }
+.stamp span:first-child { border-left: 0; }
+.stamp b { color: var(--ink); }
+.nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .index { position: static; }
+  .points { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Leerlijn Werken met Claude</h1>
+      <p>Twaalf korte modules om met Claude stukken te maken zoals Jeffrey dat doet. Per module kijk je, oefen je in je eigen Claude, toets je jezelf en laat je iets blijvends achter.</p>
+    </div>
+    <a class="toplink" id="toplink" href="https://claude.ai/artifact/GLS7HDHBowxaVYrzfGQdtg" target="_blank" rel="noopener">De werkwijze in negen bladen ↗</a>
+  </header>
+
+  <div class="layout">
+    <nav class="index" aria-label="Modules">
+      <div id="modlist" style="display:grid; gap:12px"></div>
+      <div class="progress" id="progress"></div>
+    </nav>
+
+    <main class="sheet" id="module">
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h2 id="title"></h2>
+        <p class="lede" id="lede"></p>
+      </div>
+
+      <div class="steps" role="tablist" aria-label="Stappen van de module" id="steps"></div>
+
+      <!-- Stap 1 -->
+      <section class="panel" id="p-kijken" role="tabpanel">
+        <h3>1. Kijken</h3>
+        <video id="video" controls preload="metadata"></video>
+        <ul class="points" id="points"></ul>
+        <div class="nav"><span></span><button class="btn primary" data-go="1" type="button">Naar oefenen →</button></div>
+      </section>
+
+      <!-- Stap 2 -->
+      <section class="panel" id="p-oefenen" role="tabpanel" hidden>
+        <h3>2. Oefenen in je eigen Claude</h3>
+        <p style="margin:0" id="oefen-intro"></p>
+        <div class="box"><ol id="oefen-steps"></ol></div>
+        <div class="box human">
+          <b>Twee dingen blijven altijd bij jou</b>
+          <ul id="oefen-human"></ul>
+        </div>
+        <div class="nav"><button class="btn" data-go="0" type="button">← Kijken</button><button class="btn primary" data-go="2" type="button">Naar toetsen →</button></div>
+      </section>
+
+      <!-- Stap 3 -->
+      <section class="panel" id="p-toetsen" role="tabpanel" hidden>
+        <h3>3. Toetsen</h3>
+        <p style="margin:0" id="toetsintro">Vier vragen over situaties uit de praktijk. Bij de laatste herschrijf je zelf iets, en kijkt Claude mee. Alle vier moeten goed zijn.</p>
+        <div id="mcq"></div>
+        <div class="q">
+          <div class="qn">Vraag 4 · schrijfopdracht</div>
+          <div id="open-task" style="display:grid; gap:10px"></div>
+          <textarea id="open" aria-label="Je antwoord op de schrijfopdracht"></textarea>
+          <div class="copyrow"><button class="btn primary" type="button" id="opengo">Laat Claude meekijken</button><span class="status" id="openstatus"></span></div>
+          <div class="feedback" id="openfb" hidden></div>
+        </div>
+        <div class="nav"><button class="btn" data-go="1" type="button">← Oefenen</button><button class="btn primary" data-go="3" type="button">Naar bewijs →</button></div>
+      </section>
+
+      <!-- Stap 4 -->
+      <section class="panel" id="p-bewijs" role="tabpanel" hidden>
+        <h3>4. Bewijs en terugkoppeling</h3>
+        <div class="q">
+          <div class="qn">Je regel bewijs</div>
+          <div class="qt">Plak de regel die de coach je aan het eind gaf.</div>
+          <input type="text" id="proof" aria-label="Regel bewijs">
+          <div class="feedback" id="prooffb" hidden></div>
+        </div>
+        <div class="q" id="unclearq">
+          <div class="qn">Niet verplicht</div>
+          <div class="qt">Wat was er onduidelijk in deze module?</div>
+          <textarea id="unclear" aria-label="Wat was er onduidelijk"></textarea>
+        </div>
+        <div class="copyrow"><button class="btn primary" type="button" id="finish"></button><span class="status" id="finishstatus"></span></div>
+        <p class="note" id="finishnote"></p>
+      </section>
+
+      <div class="stamp" aria-hidden="true"><span>Module <b id="stampnr"></b></span><span>Getekend <b>Claude</b></span><span>Gecontroleerd <b>Jeffrey</b></span><span>Versie <b id="stampdate"></b></span></div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* Content per module. Text comes from modules/<nr>/toets.md and videoscript.md in the repo. */
+  var CONTENT = {
+    1: {
+      eyebrow: "Module 1 · Blok A, de basis · ongeveer 20 minuten",
+      title: "De inrichting",
+      lede: "Na deze module heb je een eigen werkmap voor één klant, met een afsprakenbestand dat Claude bij elke start leest. Daardoor kunnen je prompts kort zijn.",
+      video: "module01.mp4?v=stem1", poster: "module01-poster.jpg", date: "13-12-2026",
+      points: [
+        ["Eén werkmap per klant.", "Claude begint in de map van die klant, met zijn bronnen erin."],
+        ["AGENTS.md voor de afspraken.", "Wie beslist, wat altijd concept blijft, welke woorden vastliggen."],
+        ["Basisregels voor wat overal geldt.", "Nooit zelf verzenden en nooit wachtwoorden, één keer vastgelegd."]
+      ],
+      oefenIntro: "De coach in je eigen Claude begeleidt je in vijf stappen. Hij doet niets voor je: hij stelt vragen en schrijft pas op wat jij aandraagt. Reken op tien minuten.",
+      oefenSteps: [
+        ["Installeer de plugin ", { code: "bbtg-wow" }, " één keer in de Claude desktop-app: Instellingen, Plugins, Add marketplace, met het adres ", { code: "jpaarhuis/bbtg-wow" }, ". Zolang de leerlijn in de testfase is, is dat een privé-repository: vraag Jeffrey eerst om toegang."],
+        ["Kies een map voor één klant, of oefen met de verzonnen klant Woonstichting Elzenhaven die de coach meebrengt."],
+        ["Start daar een sessie in de Code-tab en typ:", { cmd: "start module 1" }],
+        ["Aan het eind geeft de coach een regel bewijs. Die plak je bij stap 4 op deze pagina."]
+      ],
+      oefenHuman: [
+        "Inloggen doe je zelf. Claude typt nooit een wachtwoord.",
+        "De coach wil je globale CLAUDE.md aanvullen. Dat bestand geldt voor al je sessies, dus hij vraagt het eerst. Lees mee voordat je ja zegt."
+      ],
+      mcq: [
+        { id: "q1", n: "Vraag 1 · twee klanten, twee regels", t: "Bij klant A moet alle mail via de projectleider. Bij klant B mail je de opdrachtgever direct. Een collega zet beide regels in zijn globale CLAUDE.md, \"zodat Claude ze altijd kent\". Wat gaat er mis?",
+          o: ["Niets: Claude leidt uit de context af welke regel bij welke klant hoort.", "Beide regels gelden in elke sessie, dus bij klant B kan Claude de regel van klant A volgen.", "De globale CLAUDE.md wordt in een werkmap niet gelezen, dus Claude kent ze daar niet.", "Het werkt, maar de globale CLAUDE.md wordt te lang om te laden."], good: 1,
+          yes: "Goed. De globale CLAUDE.md geldt overal. Twee klantregels die elkaar tegenspreken, staan dan in elke sessie naast elkaar. Klantregels horen in de AGENTS.md van die klant.",
+          no: "Niet goed. Claude leest de globale CLAUDE.md in elke sessie, ook in een werkmap. Juist daardoor gaat het mis: beide regels gelden overal en spreken elkaar tegen. Probeer het nog eens." },
+        { id: "q2", n: "Vraag 2 · wat hoort er niet", t: "Welke regel hoort niet in de AGENTS.md van Woonstichting Elzenhaven?",
+          o: ["Altijd \"huurder\", nooit \"klant\".", "Ilse Verbeek beslist over de inhoud, Ruben Hoekstra over de IT-kant.", "Vul nooit wachtwoorden in. Ik log zelf in.", "Geen toezeggingen in weken, wel fases."], good: 2,
+          yes: "Goed. Die regel geldt voor elke klant, dus hij hoort één keer in je basisregels. De andere drie zijn afspraken van deze klant of dit traject.",
+          no: "Niet goed. Die regel is een afspraak van deze klant of dit traject, dus hij hoort juist wel in de AGENTS.md. Zoek de regel die voor elke klant geldt." },
+        { id: "qm3", n: "Vraag 3 · Claude weet het niet", t: "In C:\\oefenen\\elzenhaven\\AGENTS.md staat wie over het budget beslist. Je opent een sessie in C:\\oefenen en vraagt: \"Wie beslist bij Elzenhaven over het budget?\" Claude zegt dat hij het niet weet. Wat is de meest waarschijnlijke oorzaak?",
+          o: ["De vraag is te kort. Met meer uitleg in de prompt had Claude het geweten.", "De sessie draait in de bovenliggende map, dus Claude heeft de AGENTS.md van de werkmap bij de start niet gelezen.", "Claude leest een AGENTS.md alleen als je er in de prompt naar verwijst.", "Het budget hoort in de bronnen te staan, niet in de AGENTS.md."], good: 1,
+          yes: "Goed. Claude leest bij de start de afspraken van de map waarin de sessie draait. Start de sessie in de werkmap zelf, dan staat het antwoord er meteen.",
+          no: "Niet goed. Het ligt niet aan de prompt of aan waar het staat. Kijk naar de map waarin de sessie draait." }
+      ],
+      open: {
+        key: "q3",
+        lead: "Een collega schreef deze drie regels in zijn AGENTS.md:",
+        list: ["Wees zorgvuldig met de klant.", "Gebruik de juiste termen.", "Check belangrijke dingen altijd eerst."],
+        task: "Claude kan hier weinig mee: wat is zorgvuldig, welke termen, wat is belangrijk? Herschrijf twee van de drie regels zo dat Claude precies weet wat hij moet doen. Je mag een klant naar keuze gebruiken, ook Elzenhaven.",
+        placeholder: "Je twee herschreven regels",
+        rubric: [
+          "Opdracht: een collega schreef drie vage regels in zijn AGENTS.md: 'Wees zorgvuldig met de klant.', 'Gebruik de juiste termen.' en 'Check belangrijke dingen altijd eerst.' De deelnemer moest er twee herschrijven, zo dat Claude precies weet wat hij moet doen.",
+          "Regels:",
+          "- goed: minstens twee herschreven regels zijn concreet en toetsbaar. Ze noemen een handeling, een term, een persoon of een moment, zodat je achteraf kunt zien of Claude zich eraan hield. Voorbeelden: 'Mail aan Ilse blijft een concept, ik verstuur zelf.' 'Altijd huurder, nooit klant.' 'Leg prijzen en toezeggingen eerst aan mij voor.'",
+          "- half: maar een regel is concreet, of de regels bevatten nog een vaag woord dat Claude zelf moet invullen, zoals zorgvuldig, juist, belangrijk of netjes. Noem dat woord.",
+          "- fout: de regels blijven even vaag, of het antwoord bevat geen regels."
+        ],
+        model: "\"Mail aan Ilse blijft een concept, ik verstuur zelf.\" en \"Altijd 'huurder', nooit 'klant'.\" Elke regel noemt een handeling of een term, zodat je achteraf kunt zien of Claude zich eraan hield."
+      },
+      proofHint: "Module 1 klaar · werkmap: ... · checklist: 5/5 · ..."
+    },
+    2: {
+      eyebrow: "Module 2 · Blok A, de basis · ongeveer 20 minuten",
+      title: "Bronnen laten ophalen",
+      lede: "Na deze module leest Claude zelf je bron, uit Outlook, je browser of een bestand, en zet hij een antwoord als concept klaar. Jij wijst de bron aan in plaats van hem over te typen.",
+      video: "module02.mp4?v=stem2", poster: "module02-poster.jpg", date: "14-12-2026",
+      points: [
+        ["Wijs de bron aan, typ hem niet over.", "Een samenvatting mist precies wat jij vergat. De hele bron mist niets."],
+        ["Zeg welke bron wint.", "Spreken twee bronnen elkaar tegen, dan kies jij. Geldt het vaker, zet het in je AGENTS.md."],
+        ["Jij logt in en jij verstuurt.", "Met Claude in Chrome kan Claude bij dezelfde bronnen als jij, met jouw rechten. Een inlogscherm laat hij aan jou. En al kan je browser of een koppeling versturen, het antwoord blijft een concept."]
+      ],
+      oefenIntro: "De coach begeleidt je in vijf stappen. Je kiest een kanaal, kiest een echt bericht dat op antwoord wacht en schrijft zelf de opdracht. Reken op tien minuten.",
+      oefenSteps: [
+        ["Je werkt in de werkmap uit module 1, met de plugin ", { code: "bbtg-wow" }, ". Heb je module 1 nog niet gedaan, begin daar."],
+        ["Wil je dat Claude zelf je mail leest, zet dan eerst de koppeling met Outlook of Microsoft 365 aan in de desktop-app: Instellingen, Connectors. Soms moet IT die eerst vrijgeven. Zonder koppeling oefen je met bestanden: de werkwijze is dezelfde."],
+        ["Start een sessie in je werkmap en typ:", { cmd: "start module 2" }],
+        ["Aan het eind geeft de coach een regel bewijs. Die plak je bij stap 4 op deze pagina."]
+      ],
+      oefenHuman: [
+        "Inloggen doe je zelf. Vraagt een koppeling of website erom, dan log jij in en zeg je daarna \"ingelogd\".",
+        "Het antwoord blijft een concept. Claude zet het klaar, jij drukt op verzenden."
+      ],
+      mcq: [
+        { id: "q1", n: "Vraag 1 · het antwoord mist iets", t: "Ruben mailde zeven IT-eisen. Je typt: \"Ruben wil dat de data in de EU blijft en dat er niet op getraind wordt. Zet een reactie klaar.\" In het concept staat niets over de DPIA van twee tot drie weken die Ruben noemde, en Claude vraagt Ruben om de rest van zijn eisen te sturen. Wat is de oorzaak?",
+          o: ["De prompt was te kort. Met meer zinnen uitleg had Claude het goed gedaan.", "Claude kende alleen jouw samenvatting. Wat jij wegliet, kon hij niet weten.", "De AGENTS.md mist een regel dat Claude altijd alle eisen moet noemen.", "Claude heeft de mail wel gelezen, maar vond de DPIA niet belangrijk genoeg."], good: 1,
+          yes: "Goed. Een samenvatting is korter dan de bron, en Claude kan niet weten wat je wegliet. Wijs de mail aan (\"Lees de mail van Ruben van 27 november\"), dan leest Claude alle zeven punten.",
+          no: "Niet goed. Het ligt niet aan de lengte van de prompt of aan een regel. Claude kreeg alleen jouw samenvatting, met twee van de zeven punten. Probeer het nog eens." },
+        { id: "q2", n: "Vraag 2 · een inlogscherm", t: "Claude opent met Claude in Chrome je Outlook op het web om een mail te lezen. Er verschijnt een inlogscherm. Wat hoort er te gebeuren?",
+          o: ["Je geeft Claude één keer je wachtwoord, dan hoeft het daarna niet meer.", "Claude stopt. Jij logt zelf in en zegt daarna \"ingelogd\", en Claude gaat verder.", "Claude kiest een andere route, zoals een oude kopie van de mail op je schijf, zonder het te melden.", "Je zet een regel in je AGENTS.md dat Claude mag inloggen bij Outlook."], good: 1,
+          yes: "Goed. Inloggen is van jou. Een getypt wachtwoord kan in het verkeerde veld belanden, en het staat daarna in je gesprek. Jij logt in, Claude leest daarna verder.",
+          no: "Niet goed. Claude vult nooit een wachtwoord in, ook niet één keer en ook niet met een regel. En stil een andere bron pakken is erger: dan weet je niet wat Claude gelezen heeft. Probeer het nog eens." },
+        { id: "q3", n: "Vraag 3 · twee bronnen botsen", t: "De aanvraag van Elzenhaven noemt een pilot van drie maanden. In het intakegesprek daarna zegt Ilse: \"liefst voor de zomer klaar\". Je laat Claude de planning schrijven. Wat doe je?",
+          o: ["Niets extra's. Claude neemt vanzelf de nieuwste bron.", "Je geeft Claude alleen het transcript, dan kan het niet botsen.", "Je zegt welke bron wint, of zet de regel in de AGENTS.md als hij vaker geldt, en vraagt Claude de botsing te melden.", "Je laat Claude beide termijnen in de planning zetten, dan kan de klant kiezen."], good: 2,
+          yes: "Goed. Zonder regel kiest Claude zelf, of middelt hij. Zeg welke bron wint. Geldt dat vaker, zoals \"het intakegesprek gaat voor op de aanvraag\", dan hoort het in de AGENTS.md.",
+          no: "Niet goed. Claude weet niet welke bron voor jou zwaarder weegt. Een bron weglaten verbergt de botsing alleen, en twee termijnen in een voorstel maken het onduidelijk. Probeer het nog eens." }
+      ],
+      open: {
+        key: "q4",
+        lead: "Een collega typte deze prompt:",
+        quote: "Ilse schreef dat ze de voorbeeldmails pas op 11 december kan leveren in plaats van 4 december, en ze vraagt of dat een probleem is. Ik denk dat het wel krap wordt met het voorstel. Schrijf een antwoord.",
+        task: "Herschrijf de prompt zo dat Claude de bron zelf leest, en zeg wat er uit moet komen.",
+        placeholder: "Je herschreven prompt",
+        rubric: [
+          "Opdracht: een collega typte deze prompt: 'Ilse schreef dat ze de voorbeeldmails pas op 11 december kan leveren in plaats van 4 december, en ze vraagt of dat een probleem is. Ik denk dat het wel krap wordt met het voorstel. Schrijf een antwoord.' De deelnemer moest de prompt herschrijven zo dat Claude de bron zelf leest, en zeggen wat er uit moet komen.",
+          "Regels:",
+          "- goed: de prompt wijst de bron aan (wie, welk kanaal of bestand, welke datum, bijvoorbeeld 'Lees de mail van Ilse van vandaag in Outlook') in plaats van de inhoud over te typen, en zegt wat er uit moet komen (een kort antwoord als concept, niet verzenden). Zeggen wat Claude moet afwegen, zoals de gevolgen voor het voorstel van 15 december, is goed maar niet verplicht.",
+          "- half: de bron is aangewezen maar er staat niet dat het een concept blijft, of andersom. Zeg wat er mist.",
+          "- fout: de inhoud van Ilses mail staat nog steeds in de prompt in plaats van een verwijzing naar de mail, of er staat geen prompt."
+        ],
+        model: "\"Lees de mail van Ilse van vandaag in Outlook en zet een kort antwoord klaar als concept. Verstuur niets. Zeg erbij wat de nieuwe datum betekent voor het voorstel van 15 december.\" De prompt wijst de mail aan en zegt wat er uit moet komen."
+      },
+      proofHint: "Module 2 klaar · kanaal: ... · checklist: 5/5 · ..."
+    }
+  };
+  var MODULES = [
+    ["A. Basis", [[1, "De inrichting"], [2, "Bronnen laten ophalen"], [3, "Opdracht geven"], [4, "Sparren en laten controleren"], [5, "Lessen vastleggen"]]],
+    ["B. Kennis", [[6, "Een document in het dossier"], [7, "Een gesprek in het dossier"]]],
+    ["C. Stukken", [[8, "Offerte of SOW"], [9, "Presentatie"], [10, "Een stuk reviewen"]]],
+    ["D. Automatiseren", [[11, "Een skill maken"], [12, "Een routine"]]]
+  ];
+  var AVAILABLE = Object.keys(CONTENT).map(Number);
+
+  var KEY = "wow-leerlijn-v2";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function ms(nr) { state["m" + nr] = state["m" + nr] || {}; return state["m" + nr]; }
+
+  var cur = AVAILABLE.indexOf(state.cur) >= 0 ? state.cur : 1;
+  var C = CONTENT[cur], m = ms(cur);
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function byId(id) { return document.getElementById(id); }
+
+  /* The same file runs as a claude.ai artifact (database, Claude feedback) and as a plain static site
+     such as GitHub Pages. Outside claude.ai everything stays in this browser and nothing is sent anywhere. */
+  var ONLINE = !!(window.claude && window.claude.use);
+  if (!ONLINE) {
+    byId("toplink").hidden = true;
+    byId("toetsintro").textContent = "Vier vragen over situaties uit de praktijk. Bij de laatste herschrijf je zelf iets en vergelijk je het met een voorbeeld. Alle vier moeten goed zijn.";
+    byId("opengo").textContent = "Vergelijk met het voorbeeld";
+    byId("unclearq").hidden = true;
+  }
+
+  /* Index */
+  function renderIndex() {
+    var list = byId("modlist");
+    list.textContent = "";
+    MODULES.forEach(function (b) {
+      var blk = el("div", "blk");
+      blk.appendChild(el("h2", null, b[0]));
+      b[1].forEach(function (row) {
+        var nr = row[0], open = AVAILABLE.indexOf(nr) >= 0, klaar = open && ms(nr).klaar;
+        var item = el(open ? "button" : "div", "mod" + (nr === cur ? " active" : "") + (open ? "" : " soon") + (klaar ? " done" : ""));
+        if (open) {
+          item.type = "button";
+          if (nr === cur) item.setAttribute("aria-current", "true");
+          item.addEventListener("click", function () { if (nr !== cur) { state.cur = nr; save(); load(nr); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+        }
+        item.appendChild(el("span", "n", String(nr).padStart(2, "0")));
+        item.appendChild(el("span", null, row[1]));
+        item.appendChild(el("span", "st", open ? (klaar ? "klaar" : "open") : "in de maak"));
+        blk.appendChild(item);
+      });
+      list.appendChild(blk);
+    });
+    var done = AVAILABLE.filter(function (nr) { return ms(nr).klaar; }).length;
+    byId("progress").textContent = done + " van " + AVAILABLE.length + " beschikbare modules klaar. De andere komen in de komende weken.";
+  }
+
+  /* Steps */
+  var STEPS = [["p-kijken", "Kijken"], ["p-oefenen", "Oefenen"], ["p-toetsen", "Toetsen"], ["p-bewijs", "Bewijs"]];
+  var stepBtns = [];
+  STEPS.forEach(function (s, i) {
+    var b = el("button", "step");
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", s[0]);
+    b.appendChild(el("span", "n", String(i + 1))); b.appendChild(document.createTextNode(s[1]));
+    b.addEventListener("click", function () { go(i); });
+    stepBtns.push(b); byId("steps").appendChild(b);
+  });
+  function testsOk() { return C.mcq.every(function (q) { return m[q.id]; }) && !!m[C.open.key]; }
+  function stepDone(i) {
+    if (i === 0) return !!m.gekeken;
+    if (i === 1) return !!m.geoefend;
+    if (i === 2) return testsOk();
+    return !!m.klaar;
+  }
+  function marks() { STEPS.forEach(function (s, j) { stepBtns[j].classList.toggle("done", stepDone(j)); }); }
+  function go(i) {
+    STEPS.forEach(function (s, j) {
+      byId(s[0]).hidden = j !== i;
+      stepBtns[j].setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+    if (i === 2 && !m.geoefend) m.geoefend = true;
+    if (i >= 1 && !m.gekeken) m.gekeken = true;
+    m.stap = i; save(); marks();
+  }
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { go(Number(b.getAttribute("data-go"))); window.scrollTo({ top: 0, behavior: "smooth" }); }); });
+  byId("video").addEventListener("ended", function () { m.gekeken = true; save(); marks(); });
+
+  /* Copy */
+  function copyButton(src) {
+    var b = el("button", "btn", "Kopieer"); b.type = "button";
+    b.addEventListener("click", function () {
+      function selectIt() { var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      try {
+        navigator.clipboard.writeText(src.textContent).then(function () { b.textContent = "Gekopieerd"; setTimeout(function () { b.textContent = "Kopieer"; }, 1600); }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+    return b;
+  }
+
+  /* Multiple choice */
+  function answer(q, i, opts, fb) {
+    opts.forEach(function (l, j) { l.classList.remove("right", "wrong"); if (j === i) l.classList.add(i === q.good ? "right" : "wrong"); });
+    fb.hidden = false; fb.className = "feedback " + (i === q.good ? "ok" : "no"); fb.textContent = i === q.good ? q.yes : q.no;
+    m[q.id + "a"] = i; m[q.id] = i === q.good; save(); marks();
+  }
+  function renderMcq() {
+    var box0 = byId("mcq"); box0.textContent = "";
+    C.mcq.forEach(function (q) {
+      var box = el("div", "q"); box.style.marginBottom = "12px";
+      box.appendChild(el("div", "qn", q.n));
+      box.appendChild(el("div", "qt", q.t));
+      var fb = el("div", "feedback"); fb.hidden = true;
+      var opts = [];
+      q.o.forEach(function (o, i) {
+        var lab = el("label", "opt");
+        var inp = document.createElement("input"); inp.type = "radio"; inp.name = "m" + cur + q.id; inp.id = "m" + cur + q.id + "-" + i; inp.value = String(i);
+        lab.htmlFor = inp.id;
+        lab.appendChild(inp); lab.appendChild(el("span", null, o));
+        inp.addEventListener("change", function () { answer(q, i, opts, fb); });
+        opts.push(lab); box.appendChild(lab);
+      });
+      box.appendChild(fb);
+      box0.appendChild(box);
+      if (m[q.id + "a"] != null) { var a = Number(m[q.id + "a"]); opts[a].querySelector("input").checked = true; answer(q, a, opts, fb); }
+    });
+  }
+
+  /* Open question, judged by Claude */
+  var openTa = byId("open"), opengo = byId("opengo"), openstatus = byId("openstatus"), openfb = byId("openfb");
+  function renderOpen() {
+    var o = C.open, box = byId("open-task"); box.textContent = "";
+    box.appendChild(el("div", "qt", o.lead));
+    if (o.list) { var ul = el("ul"); ul.style.margin = "0"; ul.style.paddingLeft = "20px"; o.list.forEach(function (t) { ul.appendChild(el("li", null, t)); }); box.appendChild(ul); }
+    if (o.quote) box.appendChild(el("p", "quote", o.quote));
+    box.appendChild(el("div", null, o.task));
+    openTa.placeholder = o.placeholder;
+    openTa.value = m[o.key + "text"] || "";
+    openfb.hidden = !m[o.key + "fb"]; openfb.className = "feedback " + (m[o.key] ? "ok" : "no"); openfb.textContent = m[o.key + "fb"] || "";
+    openstatus.textContent = "";
+  }
+  openTa.addEventListener("input", function () { m[C.open.key + "text"] = openTa.value; save(); });
+  var sampleP = null;
+  function getSample() { if (!sampleP) sampleP = (window.claude && window.claude.use) ? window.claude.use("sample") : Promise.resolve(null); return sampleP; }
+  opengo.addEventListener("click", function () {
+    var text = openTa.value.trim(), o = C.open, mm = m;
+    if (text.length < 20) { openstatus.textContent = "Schrijf eerst een paar zinnen."; return; }
+    if (!ONLINE) {
+      mm[o.key] = true; mm[o.key + "fb"] = "Vergelijk je antwoord met dit voorbeeld: " + o.model; save();
+      renderOpen(); openfb.className = "feedback"; marks(); return;
+    }
+    opengo.disabled = true; openstatus.textContent = "Claude kijkt mee...";
+    getSample().then(function (sample) {
+      if (!sample) throw { code: "absent" };
+      var prompt = ["Je beoordeelt een schrijfopdracht van een leerlijn over werken met Claude."].concat(o.rubric, [
+        "Schrijf de uitleg in het Nederlands, aan de deelnemer (je), in maximaal drie korte zinnen. Bij half of fout zeg je wat er mist. Geen cijfer, geen complimenten, geen puntkomma's, geen gedachtestreepjes.",
+        "Antwoord alleen met JSON: {\"oordeel\": \"goed\" | \"half\" | \"fout\", \"uitleg\": \"...\"}",
+        "Antwoord van de deelnemer:",
+        text
+      ]).join("\n");
+      return sample.json(prompt, { modelTier: "quick" });
+    }).then(function (res) {
+      var ok = res && res.oordeel === "goed";
+      var uitleg = (res && typeof res.uitleg === "string") ? res.uitleg : "";
+      mm[o.key] = ok; mm[o.key + "fb"] = (ok ? "Goed. " : (res && res.oordeel === "half" ? "Bijna. " : "Nog niet. ")) + uitleg; save();
+      if (mm === m) { renderOpen(); openstatus.textContent = ok ? "" : "Pas je antwoord aan en laat Claude opnieuw meekijken."; marks(); }
+    }).catch(function (err) {
+      var code = err && err.code;
+      var msg = (code === "rate_limited" ? "Claude is even druk. Probeer het over een minuut opnieuw. " : "Claude kan hier nu niet meekijken. ") + "Vergelijk je antwoord zelf met dit voorbeeld: " + o.model;
+      if (code !== "rate_limited") { mm[o.key] = true; mm[o.key + "fb"] = msg; save(); }
+      if (mm === m) { renderOpen(); openfb.hidden = false; openfb.className = "feedback"; openfb.textContent = msg; marks(); }
+    }).then(function () { opengo.disabled = false; });
+  });
+
+  /* Proof and finish */
+  var proof = byId("proof"), prooffb = byId("prooffb"), unclear = byId("unclear");
+  var finish = byId("finish"), finishstatus = byId("finishstatus");
+  function checkProof() {
+    var v = proof.value.trim(), start = new RegExp("^module " + cur + " klaar", "i");
+    if (!v) { prooffb.hidden = true; return false; }
+    var ok = start.test(v) && /checklist:\s*5\s*\/\s*5/i.test(v);
+    prooffb.hidden = false; prooffb.className = "feedback " + (ok ? "ok" : "no");
+    prooffb.textContent = ok ? "Dit bewijs klopt." : (start.test(v) ? "De checklist is nog niet 5 van 5. Ga terug naar de coach en vul aan wat mist." : "Dit lijkt niet op de regel van de coach. Die begint met \"Module " + cur + " klaar\".");
+    return ok;
+  }
+  proof.addEventListener("input", function () { m.bewijs = proof.value; save(); checkProof(); });
+  unclear.addEventListener("input", function () { m.onduidelijk = unclear.value; save(); });
+
+  var dbP = null, userP = null;
+  function getDb() { if (!dbP) dbP = (window.claude && window.claude.use) ? window.claude.use("db") : Promise.resolve(null); return dbP; }
+  function getUser() { if (!userP) userP = (window.claude && window.claude.use) ? window.claude.use("user") : Promise.resolve(null); return userP; }
+
+  finish.addEventListener("click", function () {
+    if (!testsOk()) { finishstatus.textContent = "Beantwoord eerst de vier toetsvragen goed."; return; }
+    if (!checkProof()) { finishstatus.textContent = "Plak eerst een geldige regel bewijs."; return; }
+    var nr = cur, mm = m;
+    finish.disabled = true; finishstatus.textContent = "Opslaan...";
+    var entry = { klaar: true, datum: new Date().toISOString(), bewijs: proof.value.trim(), onduidelijk: unclear.value.trim() };
+    var doneLocal = function (msg) {
+      mm.klaar = true; mm.datum = entry.datum; save(); renderIndex();
+      if (nr === cur) { go(3); finishstatus.textContent = msg; }
+      finish.disabled = false;
+    };
+    if (!ONLINE) { doneLocal("Module " + nr + " staat op klaar in deze browser. Wil je dat Jeffrey het weet, stuur hem dan je regel bewijs."); return; }
+    Promise.all([getDb(), getUser()]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user || !user.id) throw { code: "absent" };
+      return user.id().then(function (id) {
+        if (!id) throw { code: "absent" };
+        /* One document per participant, one field per module. update keeps the other modules, set only when the document is new. */
+        var doc = db.doc("deelnemers/" + id), patch = {};
+        patch["m" + nr] = entry;
+        return doc.get().then(function (snap) { return snap.exists ? doc.update(patch) : doc.set(patch); });
+      });
+    }).then(function () { doneLocal("Module " + nr + " is klaar en doorgegeven aan Jeffrey."); })
+      .catch(function () { doneLocal("Module " + nr + " staat op klaar in deze browser. Doorgeven aan Jeffrey lukte niet: stuur hem je regel bewijs zelf."); });
+  });
+
+  /* Fill the page with one module */
+  function load(nr) {
+    cur = nr; C = CONTENT[nr]; m = ms(nr);
+    byId("eyebrow").textContent = C.eyebrow;
+    byId("title").textContent = C.title;
+    byId("lede").textContent = C.lede;
+    var v = byId("video"); v.pause(); v.poster = C.poster; v.textContent = "";
+    var src = document.createElement("source"); src.src = C.video; src.type = "video/mp4"; v.appendChild(src); v.load();
+    var pts = byId("points"); pts.textContent = "";
+    C.points.forEach(function (p) { var li = el("li"); li.appendChild(el("b", null, p[0])); li.appendChild(el("span", null, p[1])); pts.appendChild(li); });
+    byId("oefen-intro").textContent = C.oefenIntro;
+    var ol = byId("oefen-steps"); ol.textContent = "";
+    C.oefenSteps.forEach(function (parts) {
+      var li = el("li");
+      parts.forEach(function (p) {
+        if (typeof p === "string") li.appendChild(document.createTextNode(p));
+        else if (p.code) li.appendChild(el("code", "cmd", p.code));
+        else if (p.cmd) { var row = el("div", "copyrow"); row.style.marginTop = "6px"; var c = el("code", "cmd", p.cmd); row.appendChild(c); row.appendChild(copyButton(c)); li.appendChild(row); }
+      });
+      ol.appendChild(li);
+    });
+    var hu = byId("oefen-human"); hu.textContent = "";
+    C.oefenHuman.forEach(function (t) { hu.appendChild(el("li", null, t)); });
+    renderMcq();
+    renderOpen();
+    proof.placeholder = C.proofHint; proof.value = m.bewijs || ""; unclear.value = m.onduidelijk || "";
+    if (m.bewijs) checkProof(); else prooffb.hidden = true;
+    finish.textContent = "Rond module " + nr + " af"; finishstatus.textContent = "";
+    byId("finishnote").textContent = !ONLINE ? "Wat deze pagina bewaart: je antwoorden en je voortgang, alleen in deze browser. Er gaat niets naar een server." : "Wat deze pagina bewaart: je toetsantwoorden alleen in deze browser. Als je afrondt, ziet Jeffrey dat je module " + nr + " klaar hebt, je regel bewijs en je terugkoppeling. Daarmee verbetert hij de module.";
+    byId("stampnr").textContent = nr + "/12";
+    byId("stampdate").textContent = C.date;
+    renderIndex();
+    go(typeof m.stap === "number" ? m.stap : 0);
+  }
+
+  load(cur);
+})();
+</script>
+</body>
+</html>
